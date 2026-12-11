@@ -1,0 +1,3 @@
+What I learned and implemented today:
+
+Today I learned about Terraform variables and outputs. Variables are like function parameters which will be picked up dynamically when we run the terraform apply and default values will be picked up if no values provided. Also we have tfvars which acts as a arguements and terraform picks up these values while we run the terraform appply command. Then we have outputs.tf which will print the output to the terminal such as deployment created successfully etc.

@@ -1,0 +1,47 @@
+Kubernetes and Terraform:
+
+Installation:
+
+# 1. Install Docker Desktop (acts as the container engine for your local cluster)
+winget install -e --id Docker.DockerDesktop
+
+# 2. Install kubectl (the Kubernetes command-line tool)
+winget install -e --id Kubernetes.kubectl
+
+# 3. Install minikube (runs a full local Kubernetes cluster)
+winget install -e --id Kubernetes.minikube
+
+# 4. Install Terraform
+winget install -e --id Hashicorp.Terraform
+
+Getting Started:
+
+minikube start --driver=docker -> starts a local Kubernetes cluster using Minikube and tells it to run the Kubernetes node inside a Docker container instead of VM
+
+Commands:
+
+Day-01:
+
+**Namespace - A logical partition of a cluster, typically for a project, team, or environment. It separates names, quotas, and access rules, but doesn't isolate the network or hardware unless you add NetworkPolicies or similar controls.
+
+**Resource Quota - Sets hard upper limits on the total resources (CPU, memory, pod count, etc.) that all objects in a namespace can use. Requests that would exceed the limit are rejected.
+
+**Config map - Stores non-sensitive configuration as key-value pairs, separate from the container image. Pods in the same namespace can use it as environment variables, command-line args, or mounted files. Sensitive data belongs in a Secret.
+
+Terraform:
+
+terraform fmt -> Reformats code to the standard style for readability. It changes style only, never meaning.
+terraform validate -> Checks syntax and internal consistency (typos, missing arguments, wrong types, bad references) without contacting real infrastructure. Needs init first.
+terraform init -> Downloads providers (and modules) and sets up the backend. Run it first in a new folder, and again after changing providers or modules.
+terraform plan -> A dry run that compares code, state, and real infrastructure, and shows what would be created, updated, or destroyed. Changes nothing.
+terraform apply -> Makes the planned changes in dependency order after you confirm, then records the results in the state file.
+terraform destroy -> Removes all resources managed by this configuration and updates the state.
+state file -> terraform.tfstate is Terraform's record of what it created. It's written on apply and used by plan, apply, and destroy. Don't edit it by hand, and keep it out of Git.
+
+Kubernetes:
+
+kubectl get ns platform-dev --show-labels --> returns the details of the particular namespace
+kubectl describe quota dev-compute-quota -n platform-dev
+kubectl get pods -> all pods from default namespace
+kubectl get pods -n namespace name -> pods from specified namespace
+kubectl describe deployment deploymentName -> decribes about the specified deployment
