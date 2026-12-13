@@ -37,6 +37,9 @@ terraform plan -> A dry run that compares code, state, and real infrastructure, 
 terraform apply -> Makes the planned changes in dependency order after you confirm, then records the results in the state file.
 terraform destroy -> Removes all resources managed by this configuration and updates the state.
 state file -> terraform.tfstate is Terraform's record of what it created. It's written on apply and used by plan, apply, and destroy. Don't edit it by hand, and keep it out of Git.
+terraform plan -var-file="dev.tfvars"
+terraform apply -var-file="dev.tfvars"
+terraform apply -var="replica_count=3"
 
 Kubernetes:
 
