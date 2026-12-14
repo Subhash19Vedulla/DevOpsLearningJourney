@@ -40,6 +40,14 @@ state file -> terraform.tfstate is Terraform's record of what it created. It's w
 terraform plan -var-file="dev.tfvars"
 terraform apply -var-file="dev.tfvars"
 terraform apply -var="replica_count=3"
+terraform state list — Lists every resource tracked in the current workspace's state.
+terraform state show <address> — Inspects all attributes of a tracked resource.
+terraform state mv <old> <new> — Renames a resource or moves it into a module without destroying/recreating the live infrastructure.
+terraform state rm <address> — Tells Terraform to stop managing a resource (removes it from state while leaving the real Kubernetes resource running).
+terraform import <address> <k8s_id> — Brings an existing resource (created manually via kubectl) under Terraform's management.
+terraform workspace new dev -> creates new workspace named dev
+terraform workspace select "workspace name" -> to switch workspace
+terraform workspace delete "workspace name" -> deletes the workspace
 
 Kubernetes:
 
