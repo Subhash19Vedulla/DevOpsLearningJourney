@@ -1,0 +1,35 @@
+name: Terraform IaC Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '01-terraform-foundations/**'
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Format & Validate Capstone
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01-terraform-foundations/day-07-week1-capstone
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init (No Backend)
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform validate
