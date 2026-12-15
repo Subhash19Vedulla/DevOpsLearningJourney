@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '01-terraform-foundations/**'
+      - 'Terraform-Foundations/**'
   pull_request:
     branches: [main]
 
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: 01-terraform-foundations/day-07-week1-capstone
+        working-directory: Terraform-Foundations/day7-week1-capstone
 
     steps:
       - name: Checkout Repository
