@@ -2,11 +2,12 @@ name: Terraform IaC Validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
     paths:
       - 'Terraform-Foundations/**'
+      - '.github/workflows/terraform-ci.yml'
   pull_request:
-    branches: [main]
+    branches: [main, master]
 
 jobs:
   validate:
