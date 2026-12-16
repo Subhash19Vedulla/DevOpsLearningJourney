@@ -56,3 +56,12 @@ kubectl describe quota dev-compute-quota -n platform-dev
 kubectl get pods -> all pods from default namespace
 kubectl get pods -n namespace name -> pods from specified namespace
 kubectl describe deployment deploymentName -> decribes about the specified deployment
+kubectl apply -f "filename"
+kubectl get all -n "namespace name"
+$POD = kubectl get pods -n k8s-core-lab -o jsonpath="{.items[0].metadata.name}"
+kubectl delete pod $POD -n k8s-core-lab
+kubectl set image deployment/web-frontend nginx=nginx:1.27-alpine -n k8s-core-lab
+kubectl rollout status deployment/web-frontend -n k8s-core-lab
+kubectl rollout history deployment/web-frontend -n k8s-core-lab
+kubectl rollout undo deployment/web-frontend -n k8s-core-lab
+kubectl delete -f deployment.yaml
