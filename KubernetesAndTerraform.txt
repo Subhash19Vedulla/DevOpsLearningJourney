@@ -65,3 +65,10 @@ kubectl rollout status deployment/web-frontend -n k8s-core-lab
 kubectl rollout history deployment/web-frontend -n k8s-core-lab
 kubectl rollout undo deployment/web-frontend -n k8s-core-lab
 kubectl delete -f deployment.yaml
+kubectl get svc -n net-lab
+kubectl get endpoints -n net-lab
+kubectl run debug-pod --rm -it --image=curlimages/curl:8.10.1 -n net-lab -- sh -> to run temporary interactive pod
+kubectl get configmaps, secrets -n namespace_name 
+kubectl exec 
+kubectl get secret db-credentials -n config-lab -o yaml -> prints the secrets.yaml 
+ kubectl exec -n config-lab deploy/configured-web -- env | Select-String "ENVIRONMENT_MODE|DB_"
