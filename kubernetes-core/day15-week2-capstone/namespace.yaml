@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop-platform
+  labels:
+    project: week2-capstone
+    managed-by: kubectl
